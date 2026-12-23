@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <!-- CALCULATOR -->
+  <main id="calculator">
+    <h1>Calculator</h1>
+
+    <input
+      id="display"
+      readonly
+      aria-label="Calculator display"
+    >
+
+    <div id="keys"></div>
+  </main>
+
+  <!-- SECRET PAGE -->
+  <section id="portal" hidden>
+    <h1>Choose Your Game</h1>
+
+    <button id="chess">
+      ♟ Chess
+    </button>
+
+    <button id="checkers">
+      ⛀ Checkers
+    </button>
+  </section>
+
+  <!-- CHESS WEBSITE -->
+  <section id="site" hidden>
+
+    <header>
+      <h1>♟ Shadow Chess</h1>
+
+      <button id="home">Home</button>
+
+      <span id="profile"></span>
+    </header>
+
+    <!-- LOGIN -->
+    <div id="auth">
+      <h2>Welcome to Shadow Chess</h2>
+
+      <input
+        id="username"
+        placeholder="Username"
+        autocomplete="username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password (8+ characters)"
+        autocomplete="current-password"
+      >
+
+      <button id="login">Log In</button>
+
+      <button id="register">
+        Create Account
+      </button>
+
+      <p id="authError"></p>
+    </div>
+
+    <!-- CHESS DASHBOARD -->
+    <div id="dashboard" hidden>
+
+      <!-- LEFT PANEL -->
+      <div class="panel">
+
+        <h2>Play Chess</h2>
+
+        <h3>Choose Your Opponent</h3>
+
+        <select id="bot"></select>
+
+        <button id="playBot">
+          Play Against Bot
+        </button>
+
+        <button id="online">
+          🌍 Play Online
+        </button>
+
+        <button id="resign">
+          Resign
+        </button>
+
+        <p id="status" aria-live="polite"></p>
+
+      </div>
+
+      <!-- CHESSBOARD -->
+      <div class="panel">
+
+        <div id="board"></div>
+
+        <h3>Moves</h3>
+
+        <p id="moves"></p>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="panel">
+
+        <h2>🧠 Chess Coach</h2>
+
+        <select id="coach"></select>
+
+        <p id="advice"></p>
+
+        <h2>📊 Game Review</h2>
+
+        <button id="review">
+          Analyze Game
+        </button>
+
+        <div id="analysis"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
