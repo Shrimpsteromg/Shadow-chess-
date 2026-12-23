@@ -1,1 +1,235 @@
+:root {
+  font-family: Arial, sans-serif;
+  color-scheme: dark;
 
+  background: #16191e;
+  color: #f3f3f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 11px;
+
+  border-radius: 8px;
+  border: 1px solid #5b626a;
+}
+
+button {
+  background: #80b44a;
+  color: #111;
+
+  cursor: pointer;
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+input,
+select {
+  background: #292e35;
+  color: white;
+}
+
+/* CALCULATOR */
+
+#calculator {
+  max-width: 350px;
+
+  margin: 10vh auto;
+  padding: 24px;
+
+  background: #242931;
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+#display {
+  width: 100%;
+
+  font-size: 30px;
+  text-align: right;
+
+  margin-bottom: 15px;
+}
+
+#keys {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 9px;
+}
+
+#keys button {
+  min-height: 60px;
+}
+
+/* SECRET PORTAL */
+
+#portal {
+  max-width: 350px;
+
+  margin: 10vh auto;
+  padding: 24px;
+
+  background: #242931;
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+#portal button {
+  margin: 12px;
+}
+
+/* CHESS WEBSITE */
+
+header {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+  padding: 10px 24px;
+
+  background: #252a30;
+
+  flex-wrap: wrap;
+}
+
+header h1 {
+  color: #80b44a;
+}
+
+#profile {
+  margin-left: auto;
+}
+
+/* LOGIN */
+
+#auth {
+  max-width: 330px;
+
+  margin: 60px auto;
+
+  display: grid;
+  gap: 12px;
+}
+
+#authError {
+  color: #ff7777;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+  display: grid;
+
+  grid-template-columns:
+    minmax(190px, 260px)
+    minmax(300px, 600px)
+    minmax(190px, 300px);
+
+  gap: 18px;
+
+  padding: 22px;
+
+  justify-content: center;
+}
+
+.panel {
+  background: #252a30;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  min-width: 0;
+}
+
+.panel button,
+.panel select {
+  margin: 5px 0;
+  width: 100%;
+}
+
+/* CHESSBOARD */
+
+#board {
+  display: grid;
+
+  grid-template-columns: repeat(8, 1fr);
+
+  aspect-ratio: 1;
+}
+
+.square {
+  display: grid;
+
+  place-items: center;
+
+  aspect-ratio: 1;
+
+  font-size: clamp(20px, 4vw, 55px);
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.light {
+  background: #eeeed2;
+  color: #222;
+}
+
+.dark {
+  background: #769656;
+  color: #222;
+}
+
+.selected {
+  outline: 4px solid #ffcc33;
+  outline-offset: -4px;
+}
+
+#moves,
+#analysis {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+#analysis {
+  max-height: 360px;
+  overflow: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 950px) {
+
+  #dashboard {
+    grid-template-columns: minmax(0, 600px);
+  }
+
+  .square {
+    font-size: clamp(22px, 8vw, 52px);
+  }
+
+}
